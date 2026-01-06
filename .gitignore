@@ -1,0 +1,60 @@
+# =========================
+# Visual Studio
+# =========================
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# =========================
+# Build results
+# =========================
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# =========================
+# NuGet
+# =========================
+*.nupkg
+packages/
+.nuget/
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# App config (optional)
+# =========================
+# Uncomment if connection strings are sensitive
+# App.config
+# *.config
+
+# =========================
+# OS files
+# =========================
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# =========================
+# Rider / Resharper
+# =========================
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# =========================
+# Test results
+# =========================
+TestResults/
