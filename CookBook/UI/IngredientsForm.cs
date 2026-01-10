@@ -1,4 +1,4 @@
-﻿using DataAccessLayer;
+﻿using DataAccessLayer.Contracts;
 using DomainModel.Models;
 
 namespace CookBook.UI
@@ -6,20 +6,21 @@ namespace CookBook.UI
     public partial class IngredientsForm : Form
     {
 
-        readonly IngredientsDataAccess _db;
-        public IngredientsForm()
+        readonly IIngredientsRepository _ingredientsRepository;
+        public IngredientsForm(IIngredientsRepository ingredientsRepository)
         {
             InitializeComponent();
-            _db = new IngredientsDataAccess();
+            _ingredientsRepository = ingredientsRepository;
         }
 
         private void AddToFridgeBtn_Click(object sender, EventArgs e)
         {
             Ingredient ingredient = new Ingredient(NameTxt.Text, TypeTxt.Text, WeightNum.Value, KcalPer100gNum.Value, PricePer100gNum.Value);
 
-            _db.AddIngreident(ingredient);
+            _ingredientsRepository.AddIngreident(ingredient);
             ClearAllFields();
             RefreshDataGrid();
+
         }
 
         private void ClearAllFields()
@@ -39,7 +40,7 @@ namespace CookBook.UI
 
         private void RefreshDataGrid()
         {
-            IngredientsGrid.DataSource = _db.GetIngredients();
+            IngredientsGrid.DataSource = _ingredientsRepository.GetIngredients();
         }
 
         private void CustomizeGridApperance()

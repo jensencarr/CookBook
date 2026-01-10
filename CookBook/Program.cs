@@ -1,19 +1,29 @@
 using CookBook.UI;
+using DataAccessLayer.Contracts;
+using DataAccessLayer.Repositories;
+using System.Configuration;
 
 namespace CookBook
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
+
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new IngredientsForm());
+
+            IIngredientsRepository ingredientsRepository = null;
+
+            if (ConfigurationManager.AppSettings["repositoryType"] == "sql")
+                ingredientsRepository = new IngredientsRepository();
+            else if (ConfigurationManager.AppSettings["repositoryType"] == "txt")
+                ingredientsRepository = new IngredientsTxtRepository();
+            else
+                return;
+
+
+            Application.Run(new IngredientsForm(ingredientsRepository));
         }
     }
 }

@@ -1,11 +1,12 @@
 ﻿using Dapper;
+using DataAccessLayer.Contracts;
 using DomainModel.Models;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace DataAccessLayer
+namespace DataAccessLayer.Repositories
 {
-    public class IngredientsDataAccess
+    public class IngredientsRepository : IIngredientsRepository
     {
         public void AddIngreident(Ingredient ingredient)
         {
@@ -19,19 +20,15 @@ namespace DataAccessLayer
 
         public List<Ingredient> GetIngredients()
         {
-            string query = "SELECT * FROM Ingredients";
+            string query = "select * from Ingredients";
 
-            using (IDbConnection connection = new SqlConnection(ConnectionHelper.ConnectionString))
+            using (IDbConnection conenction = new SqlConnection(ConnectionHelper.ConnectionString))
             {
-                return connection.Query<Ingredient>(query).ToList();
+                return conenction.Query<Ingredient>(query).ToList();
             }
         }
     }
 }
-
-
-
-
 
 
 
