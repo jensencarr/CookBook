@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
@@ -43,6 +43,7 @@
             PricePer100gNum = new NumericUpDown();
             AddToFridgeBtn = new Button();
             IngredientsGrid = new DataGridView();
+            SearchTxt = new TextBox();
             ((System.ComponentModel.ISupportInitialize)WeightNum).BeginInit();
             ((System.ComponentModel.ISupportInitialize)KcalPer100gNum).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PricePer100gNum).BeginInit();
@@ -53,7 +54,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 16F);
-            label1.Location = new Point(700, 50);
+            label1.Location = new Point(659, 61);
             label1.Name = "label1";
             label1.Size = new Size(76, 30);
             label1.TabIndex = 0;
@@ -63,7 +64,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 16F);
-            label2.Location = new Point(700, 131);
+            label2.Location = new Point(659, 142);
             label2.Name = "label2";
             label2.Size = new Size(65, 30);
             label2.TabIndex = 1;
@@ -73,7 +74,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 16F);
-            label3.Location = new Point(700, 221);
+            label3.Location = new Point(659, 232);
             label3.Name = "label3";
             label3.Size = new Size(120, 30);
             label3.TabIndex = 2;
@@ -83,7 +84,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 16F);
-            label4.Location = new Point(700, 308);
+            label4.Location = new Point(659, 319);
             label4.Name = "label4";
             label4.Size = new Size(126, 30);
             label4.TabIndex = 3;
@@ -93,7 +94,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 16F);
-            label5.Location = new Point(700, 402);
+            label5.Location = new Point(659, 413);
             label5.Name = "label5";
             label5.Size = new Size(134, 30);
             label5.TabIndex = 4;
@@ -102,7 +103,7 @@
             // TypeTxt
             // 
             TypeTxt.Font = new Font("Segoe UI", 16F);
-            TypeTxt.Location = new Point(872, 128);
+            TypeTxt.Location = new Point(831, 139);
             TypeTxt.Name = "TypeTxt";
             TypeTxt.Size = new Size(216, 36);
             TypeTxt.TabIndex = 6;
@@ -110,7 +111,7 @@
             // NameTxt
             // 
             NameTxt.Font = new Font("Segoe UI", 16F);
-            NameTxt.Location = new Point(872, 50);
+            NameTxt.Location = new Point(831, 61);
             NameTxt.Name = "NameTxt";
             NameTxt.Size = new Size(216, 36);
             NameTxt.TabIndex = 7;
@@ -119,7 +120,7 @@
             // 
             WeightNum.DecimalPlaces = 2;
             WeightNum.Font = new Font("Segoe UI", 16F);
-            WeightNum.Location = new Point(872, 221);
+            WeightNum.Location = new Point(831, 232);
             WeightNum.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             WeightNum.Name = "WeightNum";
             WeightNum.Size = new Size(216, 36);
@@ -129,7 +130,7 @@
             // 
             KcalPer100gNum.DecimalPlaces = 2;
             KcalPer100gNum.Font = new Font("Segoe UI", 16F);
-            KcalPer100gNum.Location = new Point(872, 302);
+            KcalPer100gNum.Location = new Point(831, 313);
             KcalPer100gNum.Maximum = new decimal(new int[] { 900, 0, 0, 0 });
             KcalPer100gNum.Name = "KcalPer100gNum";
             KcalPer100gNum.Size = new Size(216, 36);
@@ -139,7 +140,7 @@
             // 
             PricePer100gNum.DecimalPlaces = 2;
             PricePer100gNum.Font = new Font("Segoe UI", 16F);
-            PricePer100gNum.Location = new Point(872, 402);
+            PricePer100gNum.Location = new Point(831, 413);
             PricePer100gNum.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             PricePer100gNum.Name = "PricePer100gNum";
             PricePer100gNum.Size = new Size(216, 36);
@@ -149,7 +150,7 @@
             // 
             AddToFridgeBtn.BackColor = SystemColors.ScrollBar;
             AddToFridgeBtn.Font = new Font("Segoe UI", 16F);
-            AddToFridgeBtn.Location = new Point(867, 482);
+            AddToFridgeBtn.Location = new Point(831, 511);
             AddToFridgeBtn.Name = "AddToFridgeBtn";
             AddToFridgeBtn.Size = new Size(221, 45);
             AddToFridgeBtn.TabIndex = 12;
@@ -160,41 +161,52 @@
             // IngredientsGrid
             // 
             IngredientsGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            IngredientsGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = SystemColors.Control;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            IngredientsGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             IngredientsGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Window;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            IngredientsGrid.DefaultCellStyle = dataGridViewCellStyle2;
-            IngredientsGrid.Location = new Point(34, 37);
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = SystemColors.Window;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            IngredientsGrid.DefaultCellStyle = dataGridViewCellStyle5;
+            IngredientsGrid.Location = new Point(12, 56);
             IngredientsGrid.Name = "IngredientsGrid";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = SystemColors.Control;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            IngredientsGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Control;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+            IngredientsGrid.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             IngredientsGrid.Size = new Size(614, 504);
             IngredientsGrid.TabIndex = 13;
+            // 
+            // SearchTxt
+            // 
+            SearchTxt.Font = new Font("Segoe UI", 16F);
+            SearchTxt.Location = new Point(12, 12);
+            SearchTxt.Name = "SearchTxt";
+            SearchTxt.PlaceholderText = "Search ingredient name...";
+            SearchTxt.Size = new Size(614, 36);
+            SearchTxt.TabIndex = 15;
+            SearchTxt.TextChanged += SearchTxt_TextChanged;
             // 
             // IngredientsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1133, 589);
+            ClientSize = new Size(1086, 589);
+            Controls.Add(SearchTxt);
             Controls.Add(IngredientsGrid);
             Controls.Add(AddToFridgeBtn);
             Controls.Add(PricePer100gNum);
@@ -233,5 +245,6 @@
         private NumericUpDown PricePer100gNum;
         private Button AddToFridgeBtn;
         private DataGridView IngredientsGrid;
+        private TextBox SearchTxt;
     }
 }

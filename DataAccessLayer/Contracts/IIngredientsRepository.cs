@@ -8,5 +8,7 @@ namespace DataAccessLayer.Contracts
 
         public List<Ingredient> GetIngredients();
 
+        public List<Ingredient> SearchIngredients(string input);
+
     }
 }

@@ -27,6 +27,16 @@ namespace DataAccessLayer.Repositories
                 return conenction.Query<Ingredient>(query).ToList();
             }
         }
+
+        public List<Ingredient> SearchIngredients(string input)
+        {
+            string query = $"select * from Ingredients where Name like @Input";
+
+            using (IDbConnection connection = new SqlConnection(ConnectionHelper.ConnectionString))
+            {
+                return connection.Query<Ingredient>(query, new { Input = input + "%" }).ToList();
+            }
+        }
     }
 }
 

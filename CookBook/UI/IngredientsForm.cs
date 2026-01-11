@@ -40,7 +40,10 @@ namespace CookBook.UI
 
         private void RefreshDataGrid()
         {
-            IngredientsGrid.DataSource = _ingredientsRepository.GetIngredients();
+            if (string.IsNullOrEmpty(SearchTxt.Text))
+                IngredientsGrid.DataSource = _ingredientsRepository.GetIngredients();
+            else
+                IngredientsGrid.DataSource = _ingredientsRepository.SearchIngredients(SearchTxt.Text);
         }
 
         private void CustomizeGridApperance()
@@ -56,6 +59,14 @@ namespace CookBook.UI
                 new DataGridViewTextBoxColumn { DataPropertyName = "PricePer100g", HeaderText = "Price (100g)" },
                 new DataGridViewTextBoxColumn { DataPropertyName = "KcalPer100g", HeaderText = "Kcal (100g)" }
             );
+        }
+
+        private void SearchTxt_TextChanged(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrEmpty(SearchTxt.Text))
+                IngredientsGrid.DataSource = _ingredientsRepository.SearchIngredients(SearchTxt.Text);
+            else
+                IngredientsGrid.DataSource = _ingredientsRepository.GetIngredients();
         }
     }
 }

@@ -1,7 +1,7 @@
 using CookBook.UI;
 using DataAccessLayer.Contracts;
 using DataAccessLayer.Repositories;
-using System.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CookBook
 {
@@ -13,17 +13,23 @@ namespace CookBook
         {
             ApplicationConfiguration.Initialize();
 
-            IIngredientsRepository ingredientsRepository = null;
+            ServiceCollection services = ConfigureServices();
+            ServiceProvider serviceProvider = services.BuildServiceProvider();
 
-            if (ConfigurationManager.AppSettings["repositoryType"] == "sql")
-                ingredientsRepository = new IngredientsRepository();
-            else if (ConfigurationManager.AppSettings["repositoryType"] == "txt")
-                ingredientsRepository = new IngredientsTxtRepository();
-            else
-                return;
-
-
-            Application.Run(new IngredientsForm(ingredientsRepository));
+            var startForm = serviceProvider.GetRequiredService<IngredientsForm>();
+            Application.Run(startForm);
         }
+
+        static ServiceCollection ConfigureServices()
+        {
+            ServiceCollection services = new ServiceCollection();
+
+            services.AddTransient<IIngredientsRepository>(_ => new IngredientsRepository());
+            services.AddTransient<IngredientsForm>();
+
+            return services;
+
+        }
+
     }
 }
